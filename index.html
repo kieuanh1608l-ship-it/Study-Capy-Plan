@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#EBF7FF" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CapyPlan" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23BAE6FD'/%3E%3Cellipse cx='50' cy='62' rx='32' ry='24' fill='%23B07D56'/%3E%3Ccircle cx='30' cy='43' r='7' fill='%23966642'/%3E%3Ccircle cx='70' cy='43' r='7' fill='%23966642'/%3E%3Cellipse cx='50' cy='66' rx='16' ry='11' fill='%238C5C3C'/%3E%3Ccircle cx='37' cy='56' r='3' fill='%232D1E17'/%3E%3Ccircle cx='63' cy='56' r='3' fill='%232D1E17'/%3E%3Ccircle cx='50' cy='35' r='9' fill='%23FBBF24'/%3E%3Cpath d='M50 26 Q54 21 58 24' stroke='%2322C55E' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23BAE6FD'/%3E%3Cellipse cx='50' cy='62' rx='32' ry='24' fill='%23B07D56'/%3E%3Ccircle cx='30' cy='43' r='7' fill='%23966642'/%3E%3Ccircle cx='70' cy='43' r='7' fill='%23966642'/%3E%3Cellipse cx='50' cy='66' rx='16' ry='11' fill='%238C5C3C'/%3E%3Ccircle cx='37' cy='56' r='3' fill='%232D1E17'/%3E%3Ccircle cx='63' cy='56' r='3' fill='%232D1E17'/%3E%3Ccircle cx='50' cy='35' r='9' fill='%23FBBF24'/%3E%3Cpath d='M50 26 Q54 21 58 24' stroke='%2322C55E' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>CapyPlan — Lịch Trình, Học Tập & Mục Tiêu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F2FAFF;
+      --card: #FFFFFF;
+      --blue-50: #EBF7FF;
+      --blue-100: #D6F0FF;
+      --blue-200: #AEE0FF;
+      --blue-400: #38BDF8;
+      --blue-500: #0EA5E9;
+      --blue-600: #0284C7;
+      --blue-text: #0369A1;
+      --yellow-50: #FFFDF0;
+      --yellow-100: #FEF5C8;
+      --yellow-200: #FDE68A;
+      --yellow-400: #FBBF24;
+      --yellow-text: #A16207;
+      --capy-brown: #9A6B4C;
+      --text: #1E3A5F;
+      --muted: #6482A3;
+      --border: #D9EEFF;
+      --danger: #EF4444;
+      --danger-bg: #FEF2F2;
+      --shadow: 0 6px 20px rgba(14, 165, 233, 0.10);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand { font-family: 'Quicksand', 'Nunito', sans-serif; margin: 0; }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      padding-bottom: 90px;
+      position: relative;
+    }
+
+    /* Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(242, 250, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--blue-text);
+    }
+
+    .star-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--yellow-100);
+      border: 1.5px solid var(--yellow-200);
+      color: var(--yellow-text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--blue-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 14px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #D6F0FF 0%, #FFF7D1 100%);
+      border: 1.5px solid #BAE6FD;
+      border-radius: 24px;
+      padding: 16px 18px;
+      color: var(--text);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .yellow-card {
+      background: var(--yellow-50);
+      border: 1.5px solid var(--yellow-200);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .badge-blue { background: var(--blue-100); color: var(--blue-text); }
+    .badge-yellow { background: var(--yellow-100); color: var(--yellow-text); }
+    .badge-red { background: #FEE2E2; color: #B91C1C; }
+    .badge-green { background: #DCFCE7; color: #15803D; }
+
+    /* Buttons & Inputs */
+    .btn {
+      border: none;
+      border-radius: 13px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: linear-gradient(135deg, #38BDF8, #0EA5E9); color: #fff; box-shadow: 0 4px 12px rgba(14, 165, 233, 0.25); }
+    .btn-soft { background: var(--blue-50); color: var(--blue-text); border: 1.5px solid var(--blue-200); }
+    .btn-yellow { background: var(--yellow-100); color: var(--yellow-text); border: 1.5px solid var(--yellow-200); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border: 1.5px solid #FECACA; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 10px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1.5px solid var(--blue-200);
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--blue-500); }
+
+    /* Pills */
+    .pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      white-space: nowrap;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--blue-500);
+      border-color: var(--blue-500);
+      color: #fff;
+    }
+
+    /* Task / List Items */
+    .list-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 15px;
+      background: var(--blue-50);
+      border: 1.5px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .list-item:last-child { margin-bottom: 0; }
+    .list-item.done { opacity: 0.6; background: #F8FAFC; }
+    .list-item.done .item-title { text-decoration: line-through; }
+    .list-item.urgent { background: #FFFBEB; border-color: var(--yellow-200); }
+
+    .item-title { font-weight: 800; font-size: 14.5px; color: var(--text); }
+    .item-sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 11px;
+      background: var(--blue-100);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #38BDF8, #FBBF24);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Study Timer Display */
+    .timer-ring {
+      background: linear-gradient(180deg, #FFFFFF 0%, #EBF7FF 100%);
+      border: 3px solid var(--blue-200);
+      border-radius: 28px;
+      padding: 20px 16px;
+      text-align: center;
+      position: relative;
+      box-shadow: inset 0 2px 10px rgba(56, 189, 248, 0.10);
+    }
+    .timer-digits {
+      font-family: 'Quicksand', monospace;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--blue-600);
+      letter-spacing: 2px;
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+
+    /* Heatmap */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .heat-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      background: var(--blue-50);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .heat-1 { background: #BAE6FD; color: #0369A1; border-color: #7DD3FC; }
+    .heat-2 { background: #38BDF8; color: #fff; border-color: #0EA5E9; }
+    .heat-3 { background: #FBBF24; color: #78350F; border-color: #F59E0B; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 2px;
+      border-radius: 14px;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .nav-btn .nav-ico { font-size: 19px; line-height: 1.1; }
+    .nav-btn.active {
+      color: var(--blue-text);
+      background: var(--blue-50);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 58, 95, 0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 26px 26px 0 0;
+      padding: 20px 18px 28px;
+      box-shadow: 0 -10px 30px rgba(14, 165, 233, 0.18);
+    }
+
+    /* Mood picker */
+    .mood-btn {
+      flex: 1;
+      padding: 8px 4px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .mood-btn.active {
+      background: var(--yellow-100);
+      border-color: var(--yellow-400);
+      color: var(--yellow-text);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .wrap { flex-wrap: wrap; }
+    .space-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .text-muted { color: var(--muted); font-size: 12.5px; }
+    .floating-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+      animation: pulse 1.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-pill">
+        <svg width="28" height="28" viewBox="0 0 100 100" aria-hidden="true">
+          <rect width="100" height="100" rx="28" fill="#BAE6FD"/>
+          <ellipse cx="50" cy="64" rx="32" ry="23" fill="#B07D56"/>
+          <circle cx="30" cy="45" r="7" fill="#966642"/>
+          <circle cx="70" cy="45" r="7" fill="#966642"/>
+          <ellipse cx="50" cy="68" rx="15" ry="10" fill="#8C5C3C"/>
+          <circle cx="37" cy="58" r="3" fill="#2D1E17"/>
+          <circle cx="63" cy="58" r="3" fill="#2D1E17"/>
+          <circle cx="50" cy="37" r="9" fill="#FBBF24"/>
+          <path d="M50 28 Q55 22 59 25" stroke="#22C55E" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span>CapyPlan</span>
+      </div>
+      <div class="row">
+        <button class="star-pill" onclick="switchTab('rewards')" title="Điểm sao đổi quà">
+          ⭐ <span id="starCount">0</span>
+        </button>
+        <button class="icon-btn" onclick="openSettingsModal()" title="Cài đặt & Sao lưu">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main id="mainContent" class="main-content"></main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="today" onclick="switchTab('today')">
+        <span class="nav-ico">🏠</span><span>Hôm nay</span>
+      </button>
+      <button class="nav-btn" data-tab="study" onclick="switchTab('study')">
+        <span class="nav-ico">⏱️</span><span>Học bài</span>
+      </button>
+      <button class="nav-btn" data-tab="goals" onclick="switchTab('goals')">
+        <span class="nav-ico">🎯</span><span>Mục tiêu</span>
+      </button>
+      <button class="nav-btn" data-tab="habits" onclick="switchTab('habits')">
+        <span class="nav-ico">🫧</span><span>Thói quen</span>
+      </button>
+      <button class="nav-btn" data-tab="rewards" onclick="switchTab('rewards')">
+        <span class="nav-ico">🎁</span><span>Đổi quà</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div id="modalSheet" class="modal-sheet"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'capyplan_v1_data';
+
+    function getTodayStr(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    const TODAY = getTodayStr(0);
+    const YESTERDAY = getTodayStr(-1);
+
+    const CAPY_SVG_CHILL = `
+      <svg width="78" height="78" viewBox="0 0 120 120" aria-hidden="true">
+        <ellipse cx="60" cy="96" rx="46" ry="12" fill="#7DD3FC" opacity="0.65"/>
+        <ellipse cx="60" cy="70" rx="36" ry="26" fill="#B07D56"/>
+        <circle cx="36" cy="48" r="8" fill="#966642"/>
+        <circle cx="84" cy="48" r="8" fill="#966642"/>
+        <ellipse cx="60" cy="74" rx="17" ry="11" fill="#8C5C3C"/>
+        <path d="M55 72 Q60 76 65 72" stroke="#2D1E17" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M40 62 Q45 59 50 62" stroke="#2D1E17" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M70 62 Q75 59 80 62" stroke="#2D1E17" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="36" cy="68" rx="5" ry="3" fill="#FDA4AF" opacity="0.7"/>
+        <ellipse cx="84" cy="68" rx="5" ry="3" fill="#FDA4AF" opacity="0.7"/>
+        <circle cx="60" cy="39" r="11" fill="#FBBF24"/>
+        <path d="M60 28 Q66 20 71 25" stroke="#22C55E" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      </svg>`;
+
+    const CAPY_SVG_STUDY = `
+      <svg width="86" height="86" viewBox="0 0 120 120" aria-hidden="true">
+        <ellipse cx="60" cy="72" rx="35" ry="26" fill="#B07D56"/>
+        <circle cx="36" cy="50" r="8" fill="#966642"/>
+        <circle cx="84" cy="50" r="8" fill="#966642"/>
+        <path d="M28 54 C28 24, 92 24, 92 54" stroke="#0EA5E9" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <rect x="22" y="47" width="10" height="18" rx="5" fill="#FBBF24"/>
+        <rect x="88" y="47" width="10" height="18" rx="5" fill="#FBBF24"/>
+        <ellipse cx="60" cy="75" rx="16" ry="10" fill="#8C5C3C"/>
+        <circle cx="45" cy="63" r="3.2" fill="#2D1E17"/>
+        <circle cx="75" cy="63" r="3.2" fill="#2D1E17"/>
+        <circle cx="46" cy="62" r="1.1" fill="#fff"/>
+        <circle cx="76" cy="62" r="1.1" fill="#fff"/>
+        <circle cx="60" cy="39" r="9" fill="#FBBF24"/>
+        <path d="M60 30 Q64 24 69 27" stroke="#22C55E" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <rect x="34" y="88" width="52" height="14" rx="5" fill="#E0F2FE" stroke="#38BDF8" stroke-width="2"/>
+        <line x1="60" y1="88" x2="60" y2="102" stroke="#38BDF8" stroke-width="2"/>
+      </svg>`;
+
+    const DEFAULT_DATA = {
+      stars: 45,
+      tasks: [
+        { id: 't1', title: 'Ôn 1 đề IELTS Reading + ghi chú từ mới', date: TODAY, slot: 'Sáng', time: '08:00', priority: 'high', subjectId: 'sub1', stars: 25, done: false },
+        { id: 't2', title: 'Luyện 20 phút ngữ pháp & phát âm Tiếng Nga', date: TODAY, slot: 'Chiều', time: '14:30', priority: 'high', subjectId: 'sub2', stars: 20, done: false },
+        { id: 't3', title: 'Làm 5 bài tập chuyên đề Vật Lý', date: TODAY, slot: 'Tối', time: '20:00', priority: 'medium', subjectId: 'sub3', stars: 25, done: false },
+        { id: 't4', title: 'Đọc 10 trang sách trước khi ngủ', date: TODAY, slot: 'Tối', time: '22:00', priority: 'low', subjectId: 'sub4', stars: 10, done: false },
+        { id: 't5', title: 'Chữa lỗi bài viết IELTS Writing Task 2', date: YESTERDAY, slot: 'Tối', time: '19:30', priority: 'high', subjectId: 'sub1', stars: 30, done: false }
+      ],
+      subjects: [
+        { id: 'sub1', name: 'IELTS', color: '#0EA5E9', weeklyTargetMin: 360 },
+        { id: 'sub2', name: 'Tiếng Nga', color: '#F59E0B', weeklyTargetMin: 300 },
+        { id: 'sub3', name: 'Vật Lý', color: '#6366F1', weeklyTargetMin: 240 },
+        { id: 'sub4', name: 'Tự học / Khác', color: '#10B981', weeklyTargetMin: 180 }
+      ],
+      studyLogs: [
+        { id: 'l1', subjectId: 'sub1', minutes: 45, date: TODAY, note: 'Làm xong Passage 1 & 2 Reading' },
+        { id: 'l2', subjectId: 'sub2', minutes: 30, date: YESTERDAY, note: 'Ôn bảng chữ cái & chia động từ cơ bản' }
+      ],
+      goals: [
+        {
+          id: 'g1',
+          title: 'Chinh phục mục tiêu IELTS',
+          deadline: '2027-05-01',
+          tag: 'Ngoại ngữ',
+          milestones: [
+            { id: 'm1', text: 'Hoàn thành bộ từ vựng học thuật cơ bản', done: true },
+            { id: 'm2', text: 'Luyện đều 3 đề Listening + Reading mỗi tuần', done: false },
+            { id: 'm3', text: 'Luyện nói 15 phút mỗi ngày & chữa bài Writing', done: false }
+          ]
+        },
+        {
+          id: 'g2',
+          title: 'Hành trình Tiếng Nga & Hồ sơ tương lai',
+          deadline: '2027-08-15',
+          tag: 'Mục tiêu lớn',
+          milestones: [
+            { id: 'm4', text: 'Nắm chắc giao tiếp & ngữ pháp nền tảng A1-A2', done: false },
+            { id: 'm5', text: 'Chuẩn bị bảng điểm & thành tích học tập đẹp', done: true },
+            { id: 'm6', text: 'Hoàn thiện hồ sơ & bài luận cá nhân', done: false }
+          ]
+        },
+        {
+          id: 'g3',
+          title: 'Bứt phá kỳ thi Vật Lý & Tốt nghiệp',
+          deadline: '2027-06-25',
+          tag: 'Học tập',
+          milestones: [
+            { id: 'm7', text: 'Hệ thống hóa công thức trọng tâm từng chương', done: false },
+            { id: 'm8', text: 'Giải tối thiểu 15 đề thi thử chuẩn cấu trúc', done: false }
+          ]
+        }
+      ],
+      habits: [
+        { id: 'h1', name: 'Học 20 từ vựng mới', emoji: '📖', history: [YESTERDAY] },
+        { id: 'h2', name: 'Uống đủ 2L nước', emoji: '💧', history: [YESTERDAY, TODAY] },
+        { id: 'h3', name: 'Vận động / Cầu lông / Giãn cơ 20p', emoji: '🏸', history: [] },
+        { id: 'h4', name: 'Ngủ trước 23:30', emoji: '🌙', history: [YESTERDAY] }
+      ],
+      rewards: [
+        { id: 'r1', title: '1 ly trà sữa / đồ uống yêu thích', cost: 60, emoji: '🧋' },
+        { id: 'r2', title: '1 buổi đi cafe sống ảo không nghĩ deadline', cost: 120, emoji: '📸' },
+        { id: 'r3', title: '1 tập phim / chơi game thư giãn 1 tiếng', cost: 50, emoji: '🎮' },
+        { id: 'r4', title: 'Mua 1 món đồ nhỏ trong wishlist', cost: 250, emoji: '🛍️' }
+      ],
+      redeemHistory: [],
+      checkins: {}
+    };
+
+    let appData = loadData();
+    let currentTab = 'today';
+    let selectedSlotFilter = 'Tất cả';
+
+    // Study Timer Runtime State
+    let timerState = {
+      mode: 'pomodoro', // 'pomodoro' | 'stopwatch'
+      subjectId: appData.subjects[0]?.id || 'sub1',
+      targetSeconds: 25 * 60,
+      elapsedSeconds: 0,
+      running: false,
+      intervalId: null
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveData() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); } catch (e) {}
+      document.getElementById('starCount').textContent = appData.stars || 0;
+    }
+
+    function formatMinutes(min) {
+      const m = Math.round(min || 0);
+      if (m < 60) return `${m}p`;
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      return rem ? `${h}g ${rem}p` : `${h}g`;
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      if (h > 0) return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+      return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+    }
+
+    function getDaysLeft(dateStr) {
+      const t = new Date(dateStr + 'T00:00:00');
+      const now = new Date();
+      const diff = Math.ceil((t - now) / (1000 * 60 * 60 * 24));
+      if (diff > 0) return `Còn ${diff} ngày`;
+      if (diff === 0) return 'Hôm nay! 🔥';
+      return 'Đã qua cột mốc';
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.5);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.16);
+          osc.stop(ctx.currentTime + i * 0.16 + 0.52);
+        });
+      } catch (e) {}
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      document.getElementById('starCount').textContent = appData.stars || 0;
+      const el = document.getElementById('mainContent');
+      if (currentTab === 'today') renderToday(el);
+      else if (currentTab === 'study') renderStudy(el);
+      else if (currentTab === 'goals') renderGoals(el);
+      else if (currentTab === 'habits') renderHabits(el);
+      else if (currentTab === 'rewards') renderRewards(el);
+    }
+
+    /* ==================== TAB 1: TODAY ==================== */
+    function renderToday(el) {
+      const todayTasks = appData.tasks.filter(t => t.date === TODAY);
+      const overdueTasks = appData.tasks.filter(t => t.date < TODAY && !t.done);
+      const doneToday = todayTasks.filter(t => t.done).length;
+      const studyTodayMin = appData.studyLogs.filter(l => l.date === TODAY).reduce((s, l) => s + l.minutes, 0);
+
+      const slots = ['Tất cả', 'Sáng', 'Trưa', 'Chiều', 'Tối'];
+      const filtered = todayTasks
+        .filter(t => selectedSlotFilter === 'Tất cả' || t.slot === selectedSlotFilter)
+        .sort((a, b) => Number(a.done) - Number(b.done) || (a.time || '').localeCompare(b.time || ''));
+
+      const checkin = appData.checkins[TODAY] || { mood: 'chill', proud: '', lesson: '' };
+      const datePretty = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit' });
+
+      el.innerHTML = `
+        <div class="hero-card">
+          <div style="flex:1;">
+            <span class="badge badge-blue">📅 ${datePretty}</span>
+            <h2 style="font-size:19px; margin-top:6px; color:#0C4A6E;">Chào bạn! Hôm nay cứ chill mà tiến tới nha 🍊</h2>
+            <div class="row mt-8 wrap">
+              <span class="badge badge-yellow">✅ ${doneToday}/${todayTasks.length} việc</span>
+              <span class="badge badge-blue">⏱️ Đã học ${formatMinutes(studyTodayMin)}</span>
+            </div>
+          </div>
+          <div style="flex-shrink:0;">${CAPY_SVG_CHILL}</div>
+        </div>
+
+        ${overdueTasks.length ? `
+        <div class="yellow-card">
+          <div class="section-title" style="margin-bottom:8px;">
+            <span style="color:var(--yellow-text);">🔔 Còn dang dở (${overdueTasks.length} việc chưa xong)</span>
+          </div>
+          ${overdueTasks.map(t => `
+            <div class="list-item urgent" style="background:#fff;">
+              <div style="flex:1;">
+                <div class="item-title">${t.title}</div>
+                <div class="item-sub">Từ ngày ${t.date} • +${t.stars}⭐</div>
+                <div class="row mt-8 wrap">
+                  <button class="btn btn-soft btn-sm" onclick="moveTaskDate('${t.id}', '${TODAY}')">Đẩy vào hôm nay</button>
+                  <button class="btn btn-yellow btn-sm" onclick="toggleTask('${t.id}')">✓ Xong luôn</button>
+                  <button class="btn btn-sm" style="background:transparent;color:var(--muted);" onclick="deleteTask('${t.id}')">Bỏ qua</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>` : ''}
+
+        <div class="card">
+          <div class="section-title">
+            <span>🗓️ Lịch trình & Task hôm nay</span>
+            <button class="btn btn-primary btn-sm" onclick="openAddTaskModal()">+ Thêm việc</button>
+          </div>
+          <div class="pills" style="margin-bottom:10px;">
+            ${slots.map(s => `<button class="pill ${selectedSlotFilter === s ? 'active' : ''}" onclick="selectedSlotFilter='${s}';render()">${s}</button>`).join('')}
+          </div>
+
+          ${filtered.length ? filtered.map(t => {
+            const sub = appData.subjects.find(s => s.id === t.subjectId);
+            const prioBadge = t.priority === 'high' ? '<span class="badge badge-red">Gấp / Ưu tiên</span>' : (t.priority === 'medium' ? '<span class="badge badge-yellow">Quan trọng</span>' : '<span class="badge badge-blue">Nhẹ nhàng</span>');
+            return `
+            <div class="list-item ${t.done ? 'done' : ''}">
+              <div style="flex:1;">
+                <div class="row" style="cursor:pointer;" onclick="toggleTask('${t.id}')">
+                  <span style="font-size:17px;">${t.done ? '✅' : '⬜'}</span>
+                  <span class="item-title">${t.title}</span>
+                </div>
+                <div class="row wrap mt-8" style="gap:6px;">
+                  <span class="badge badge-blue">⏰ ${t.slot} ${t.time || ''}</span>
+                  ${prioBadge}
+                  ${sub ? `<span class="badge" style="background:${sub.color}22;color:${sub.color};">📚 ${sub.name}</span>` : ''}
+                  <span class="badge badge-yellow">+${t.stars}⭐</span>
+                </div>
+                ${!t.done ? `
+                <div class="row wrap mt-8">
+                  <button class="btn btn-soft btn-sm" onclick="startQuick5Min('${t.subjectId || 'sub1'}')">⚡ Bắt đầu 5p</button>
+                  <button class="btn btn-yellow btn-sm" onclick="downloadICS('${t.id}')">🔔 Nhắc lịch iPhone</button>
+                  <button class="btn btn-sm" style="background:transparent;color:var(--muted);margin-left:auto;" onclick="deleteTask('${t.id}')">✕</button>
+                </div>` : `
+                <div class="row mt-8" style="justify-content:flex-end;">
+                  <button class="btn btn-sm" style="background:transparent;color:var(--muted);" onclick="deleteTask('${t.id}')">Xóa</button>
+                </div>`}
+              </div>
+            </div>`;
+          }).join('') : '<div class="text-muted" style="text-align:center;padding:18px;">Khung giờ này đang trống, capybara bảo bạn nghỉ xíu hoặc thêm việc mới nhé 🫧</div>'}
+        </div>
+
+        <div class="card">
+          <div class="section-title"><span>🌙 Check-in 1 phút cuối ngày</span></div>
+          <div class="row" style="gap:6px;">
+            ${[
+              { id: 'happy', ico: '🌞', label: 'Năng lượng' },
+              { id: 'chill', ico: '🍊', label: 'Ổn áp' },
+              { id: 'tired', ico: '🫧', label: 'Hơi mệt' },
+              { id: 'stressed', ico: '🌧️', label: 'Căng thẳng' }
+            ].map(m => `
+              <button class="mood-btn ${checkin.mood === m.id ? 'active' : ''}" onclick="saveCheckinField('mood','${m.id}')">
+                <span style="font-size:20px;">${m.ico}</span><span>${m.label}</span>
+              </button>
+            `).join('')}
+          </div>
+          <input class="mt-8" placeholder="✨ 1 điều nhỏ hôm nay mình tự hào..." value="${escapeHtml(checkin.proud)}" onchange="saveCheckinField('proud', this.value)" />
+          <input class="mt-8" placeholder="📝 1 điều rút kinh nghiệm cho ngày mai..." value="${escapeHtml(checkin.lesson)}" onchange="saveCheckinField('lesson', this.value)" />
+        </div>
+      `;
+    }
+
+    /* ==================== TAB 2: STUDY TIMER ==================== */
+    function renderStudy(el) {
+      const activeSub = appData.subjects.find(s => s.id === timerState.subjectId) || appData.subjects[0];
+      const displaySeconds = timerState.mode === 'pomodoro'
+        ? Math.max(0, timerState.targetSeconds - timerState.elapsedSeconds)
+        : timerState.elapsedSeconds;
+
+      // Weekly stats (last 7 days)
+      const weekStart = getTodayStr(-6);
+      const todayTotal = appData.studyLogs.filter(l => l.date === TODAY).reduce((s, l) => s + l.minutes, 0);
+      const weekTotal = appData.studyLogs.filter(l => l.date >= weekStart).reduce((s, l) => s + l.minutes, 0);
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="space-between" style="margin-bottom:10px;">
+            <h2 style="font-size:17px;">⏱️ Phòng Tự Học Capybara</h2>
+            <button class="btn btn-soft btn-sm" onclick="openAddSubjectModal()">+ Thêm môn</button>
+          </div>
+
+          <div class="pills" style="margin-bottom:12px;">
+            ${appData.subjects.map(s => `
+              <button class="pill ${timerState.subjectId === s.id ? 'active' : ''}"
+                style="${timerState.subjectId === s.id ? `background:${s.color};border-color:${s.color};` : ''}"
+                onclick="selectSubject('${s.id}')">
+                📚 ${s.name}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="grid-2" style="margin-bottom:12px;">
+            <button class="btn ${timerState.mode === 'pomodoro' ? 'btn-primary' : 'btn-soft'}" onclick="setTimerMode('pomodoro')">🍅 Pomodoro</button>
+            <button class="btn ${timerState.mode === 'stopwatch' ? 'btn-primary' : 'btn-soft'}" onclick="setTimerMode('stopwatch')">⏱️ Bấm giờ tự do</button>
+          </div>
+
+          <div class="timer-ring">
+            <div style="display:flex; justify-content:center;">${CAPY_SVG_STUDY}</div>
+            <div class="text-muted" style="font-weight:700;">
+              ${timerState.running ? '<span class="floating-dot"></span> Đang tập trung môn ' : 'Đang chọn môn '}
+              <b style="color:${activeSub ? activeSub.color : '#0284C7'};">${activeSub ? activeSub.name : ''}</b>
+            </div>
+            <div id="timerDisplay" class="timer-digits">${formatClock(displaySeconds)}</div>
+
+            ${timerState.mode === 'pomodoro' && !timerState.running ? `
+            <div class="row" style="justify-content:center; flex-wrap:wrap; margin-bottom:12px;">
+              <button class="btn btn-yellow btn-sm" onclick="setPomodoroMin(5)">⚡ 5p phá băng</button>
+              <button class="btn btn-soft btn-sm" onclick="setPomodoroMin(25)">25p</button>
+              <button class="btn btn-soft btn-sm" onclick="setPomodoroMin(50)">50p</button>
+              <button class="btn btn-soft btn-sm" onclick="customPomodoroMin()">Tùy chọn</button>
+            </div>` : ''}
+
+            <div class="row" style="justify-content:center; margin-top:10px;">
+              ${!timerState.running
+                ? `<button class="btn btn-primary" style="min-width:130px;" onclick="startTimer()">▶ Bắt đầu</button>`
+                : `<button class="btn btn-yellow" style="min-width:130px;" onclick="pauseTimer()">⏸ Tạm dừng</button>`}
+              <button class="btn btn-soft" onclick="finishAndSaveSession()">💾 Lưu buổi học</button>
+              <button class="btn btn-sm" style="background:transparent;color:var(--muted);" onclick="resetTimer()">↺</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <span>📊 Thời gian học theo từng môn</span>
+            <span class="badge badge-yellow">Hôm nay: ${formatMinutes(todayTotal)}</span>
+          </div>
+          <div class="text-muted" style="margin-bottom:10px;">Tổng 7 ngày gần nhất: <b>${formatMinutes(weekTotal)}</b></div>
+          ${appData.subjects.map(s => {
+            const subToday = appData.studyLogs.filter(l => l.subjectId === s.id && l.date === TODAY).reduce((a, b) => a + b.minutes, 0);
+            const subWeek = appData.studyLogs.filter(l => l.subjectId === s.id && l.date >= weekStart).reduce((a, b) => a + b.minutes, 0);
+            const pct = Math.min(100, Math.round((subWeek / (s.weeklyTargetMin || 180)) * 100));
+            return `
+              <div style="margin-bottom:12px;">
+                <div class="space-between">
+                  <span style="font-weight:800; font-size:14px; color:${s.color};">● ${s.name}</span>
+                  <span class="text-muted">Hôm nay: <b>${formatMinutes(subToday)}</b> • Tuần: <b>${formatMinutes(subWeek)}</b> / ${formatMinutes(s.weeklyTargetMin)}</span>
+                </div>
+                <div class="progress-wrap" style="height:9px;">
+                  <div class="progress-bar" style="width:${pct}%; background:${s.color};"></div>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <span>📝 Nhật ký buổi học gần đây</span>
+            <button class="btn btn-soft btn-sm" onclick="openManualLogModal()">+ Ghi tay</button>
+          </div>
+          ${appData.studyLogs.slice(0, 8).map(l => {
+            const sub = appData.subjects.find(s => s.id === l.subjectId);
+            return `
+              <div class="list-item">
+                <div>
+                  <div class="item-title">${sub ? sub.name : 'Tự học'} • <span style="color:var(--blue-600);">${formatMinutes(l.minutes)}</span></div>
+                  <div class="item-sub">${l.date} — ${l.note || 'Hoàn thành phiên học tập trung'}</div>
+                </div>
+                <button class="btn btn-sm" style="background:transparent;color:var(--muted);" onclick="deleteStudyLog('${l.id}')">✕</button>
+              </div>`;
+          }).join('') || '<div class="text-muted" style="text-align:center;padding:12px;">Chưa có buổi học nào được lưu.</div>'}
+        </div>
+      `;
+    }
+
+    /* ==================== TAB 3: GOALS ==================== */
+    function renderGoals(el) {
+      el.innerHTML = `
+        <div class="space-between">
+          <h2 style="font-size:18px;">🎯 Mục Tiêu Lớn & Cột Mốc</h2>
+          <button class="btn btn-primary btn-sm" onclick="openAddGoalModal()">+ Mục tiêu mới</button>
+        </div>
+
+        ${appData.goals.map(g => {
+          const total = g.milestones.length;
+          const done = g.milestones.filter(m => m.done).length;
+          const pct = total ? Math.round((done / total) * 100) : 0;
+          return `
+            <div class="card">
+              <div class="space-between">
+                <span class="badge badge-blue">✨ ${g.tag || 'Mục tiêu'}</span>
+                <span class="badge badge-yellow">⏳ ${getDaysLeft(g.deadline)}</span>
+              </div>
+              <div class="space-between mt-8">
+                <h3 style="font-size:16.5px;">${g.title}</h3>
+                <button class="btn btn-sm" style="background:transparent;color:var(--muted);" onclick="deleteGoal('${g.id}')">✕</button>
+              </div>
+              <div class="text-muted">Hạn đích: ${g.deadline} • Tiến độ: <b>${pct}%</b> (${done}/${total} chặng)</div>
+              <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
+
+              <div class="mt-8">
+                ${g.milestones.map(m => `
+                  <div class="list-item ${m.done ? 'done' : ''}" style="padding:9px 10px; cursor:pointer;" onclick="toggleMilestone('${g.id}', '${m.id}')">
+                    <div class="row">
+                      <span>${m.done ? '✅' : '⬜'}</span>
+                      <span class="item-title" style="font-size:13.5px;">${m.text}</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <button class="btn btn-soft btn-sm mt-8" style="width:100%;" onclick="addMilestonePrompt('${g.id}')">+ Thêm chặng nhỏ</button>
+            </div>`;
+        }).join('')}
+      `;
+    }
+
+    /* ==================== TAB 4: HABITS ==================== */
+    function renderHabits(el) {
+      // Build 28-day heatmap
+      const cells = [];
+      for (let i = 27; i >= 0; i--) {
+        const dStr = getTodayStr(-i);
+        const dayNum = dStr.slice(-2);
+        const count = appData.habits.filter(h => (h.history || []).includes(dStr)).length;
+        const ratio = appData.habits.length ? count / appData.habits.length : 0;
+        let cls = '';
+        if (ratio >= 0.85) cls = 'heat-3';
+        else if (ratio >= 0.45) cls = 'heat-2';
+        else if (ratio > 0) cls = 'heat-1';
+        cells.push(`<div class="heat-cell ${cls}" title="${dStr}: ${count}/${appData.habits.length}">${dayNum}</div>`);
+      }
+
+      el.innerHTML = `
+        <div class="card">
+          <div class="section-title">
+            <span>🫧 Thói quen mỗi ngày</span>
+            <button class="btn btn-primary btn-sm" onclick="addHabitPrompt()">+ Thêm</button>
+          </div>
+          ${appData.habits.map(h => {
+            const doneToday = (h.history || []).includes(TODAY);
+            return `
+              <div class="list-item ${doneToday ? 'done' : ''}" style="cursor:pointer;" onclick="toggleHabit('${h.id}')">
+                <div class="row">
+                  <span style="font-size:19px;">${doneToday ? '✅' : '⬜'}</span>
+                  <div>
+                    <div class="item-title">${h.emoji || '✨'} ${h.name}</div>
+                    <div class="item-sub">🔥 Đã duy trì ${(h.history || []).length} ngày (+5⭐/ngày)</div>
+                  </div>
+                </div>
+                <button class="btn btn-sm" style="background:transparent;color:var(--muted);" onclick="event.stopPropagation();deleteHabit('${h.id}')">✕</button>
+              </div>`;
+          }).join('')}
+        </div>
+
+        <div class="card">
+          <div class="section-title"><span>🌊 Bảng nhiệt 28 ngày gần nhất</span></div>
+          <div class="text-muted">Mỗi ngày giữ thói quen, ô màu sẽ sáng dần từ xanh biển sang vàng nắng!</div>
+          <div class="heatmap-grid">${cells.join('')}</div>
+          <div class="row mt-12" style="justify-content:flex-end; font-size:11.5px; color:var(--muted);">
+            <span>Ít</span>
+            <span style="width:14px;height:14px;border-radius:4px;background:var(--blue-50);border:1px solid var(--border);"></span>
+            <span style="width:14px;height:14px;border-radius:4px;background:#BAE6FD;"></span>
+            <span style="width:14px;height:14px;border-radius:4px;background:#38BDF8;"></span>
+            <span style="width:14px;height:14px;border-radius:4px;background:#FBBF24;"></span>
+            <span>Đều đặn</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==================== TAB 5: REWARDS ==================== */
+    function renderRewards(el) {
+      el.innerHTML = `
+        <div class="hero-card">
+          <div>
+            <div class="text-muted" style="font-weight:800;">Kho Sao Tự Thưởng</div>
+            <div style="font-size:32px; font-weight:800; color:var(--yellow-text);">⭐ ${appData.stars} sao</div>
+            <div class="text-muted">Hoàn thành task, học bài & giữ thói quen để tích sao đổi quà nha!</div>
+          </div>
+          <div style="font-size:44px;">🎁</div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">
+            <span>🛍️ Tiệm Quà Capybara</span>
+            <button class="btn btn-primary btn-sm" onclick="addRewardPrompt()">+ Tự tạo quà</button>
+          </div>
+          ${appData.rewards.map(r => `
+            <div class="list-item">
+              <div class="row">
+                <span style="font-size:24px;">${r.emoji || '🎁'}</span>
+                <div>
+                  <div class="item-title">${r.title}</div>
+                  <div class="item-sub">Cần <b>${r.cost}⭐</b></div>
+                </div>
+              </div>
+              <div class="row">
+                <button class="btn ${appData.stars >= r.cost ? 'btn-yellow' : 'btn-soft'} btn-sm" onclick="redeemReward('${r.id}')">Đổi</button>
+                <button class="btn btn-sm" style="background:transparent;color:var(--muted);" onclick="deleteReward('${r.id}')">✕</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        ${appData.redeemHistory.length ? `
+        <div class="card">
+          <div class="section-title"><span>🎉 Quà đã tự thưởng</span></div>
+          ${appData.redeemHistory.slice(0, 6).map(h => `
+            <div class="list-item" style="background:var(--yellow-50);">
+              <div>
+                <div class="item-title">${h.emoji} ${h.title}</div>
+                <div class="item-sub">Đổi ngày ${h.date} (-${h.cost}⭐)</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>` : ''}
+      `;
+    }
+
+    /* ==================== TASK ACTIONS ==================== */
+    function openAddTaskModal() {
+      openModal(`
+        <h3 style="margin-bottom:12px;">➕ Thêm việc cần làm / Lịch học</h3>
+        <input id="tkTitle" placeholder="Tên công việc (VD: Làm đề IELTS Listening)" class="mt-8" />
+        <div class="grid-2 mt-8">
+          <input id="tkDate" type="date" value="${TODAY}" />
+          <input id="tkTime" type="time" value="19:30" />
+        </div>
+        <div class="grid-2 mt-8">
+          <select id="tkSlot"><option>Sáng</option><option>Trưa</option><option>Chiều</option><option selected>Tối</option></select>
+          <select id="tkPrio">
+            <option value="high">🔥 Gấp / Ưu tiên (+25⭐)</option>
+            <option value="medium" selected>⭐ Quan trọng (+15⭐)</option>
+            <option value="low">🫧 Nhẹ nhàng (+10⭐)</option>
+          </select>
+        </div>
+        <select id="tkSub" class="mt-8">
+          ${appData.subjects.map(s => `<option value="${s.id}">📚 Môn: ${s.name}</option>`).join('')}
+        </select>
+        <button class="btn btn-primary mt-12" style="width:100%;" onclick="saveNewTask()">Lưu công việc</button>
+      `);
+    }
+
+    function saveNewTask() {
+      const title = document.getElementById('tkTitle').value.trim();
+      if (!title) return;
+      const prio = document.getElementById('tkPrio').value;
+      const stars = prio === 'high' ? 25 : (prio === 'medium' ? 15 : 10);
+      appData.tasks.unshift({
+        id: 't' + Date.now(),
+        title,
+        date: document.getElementById('tkDate').value || TODAY,
+        time: document.getElementById('tkTime').value || '09:00',
+        slot: document.getElementById('tkSlot').value,
+        priority: prio,
+        subjectId: document.getElementById('tkSub').value,
+        stars,
+        done: false
+      });
+      saveData(); closeModal(); render();
+    }
+
+    function toggleTask(id) {
+      const t = appData.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      appData.stars = Math.max(0, (appData.stars || 0) + (t.done ? t.stars : -t.stars));
+      saveData(); render();
+    }
+
+    function moveTaskDate(id, newDate) {
+      const t = appData.tasks.find(x => x.id === id);
+      if (t) t.date = newDate;
+      saveData(); render();
+    }
+
+    function deleteTask(id) {
+      appData.tasks = appData.tasks.filter(x => x.id !== id);
+      saveData(); render();
+    }
+
+    function startQuick5Min(subjectId) {
+      pauseTimer();
+      timerState.mode = 'pomodoro';
+      timerState.subjectId = subjectId;
+      timerState.targetSeconds = 5 * 60;
+      timerState.elapsedSeconds = 0;
+      switchTab('study');
+      startTimer();
+    }
+
+    function downloadICS(taskId) {
+      const t = appData.tasks.find(x => x.id === taskId);
+      if (!t) return;
+      const dateClean = (t.date || TODAY).replace(/-/g, '');
+      const timeClean = (t.time || '09:00').replace(':', '') + '00';
+      const startHour = Number((t.time || '09:00').split(':')[0]);
+      const endHour = String((startHour + 1) % 24).padStart(2, '0');
+      const endMin = (t.time || '09:00').split(':')[1] || '00';
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//CapyPlan//VI',
+        'BEGIN:VEVENT',
+        `DTSTART:${dateClean}T${timeClean}`,
+        `DTEND:${dateClean}T${endHour}${endMin}00`,
+        `SUMMARY:🍊 ${t.title}`,
+        'DESCRIPTION:Nhắc hẹn học tập từ CapyPlan!',
+        'BEGIN:VALARM',
+        'TRIGGER:-PT10M',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Sắp đến giờ học rồi!',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'capyplan-reminder.ics';
+      a.click();
+    }
+
+    function saveCheckinField(field, val) {
+      if (!appData.checkins[TODAY]) appData.checkins[TODAY] = { mood: 'chill', proud: '', lesson: '' };
+      appData.checkins[TODAY][field] = val;
+      saveData();
+      if (field === 'mood') render();
+    }
+
+    /* ==================== STUDY TIMER ACTIONS ==================== */
+    function selectSubject(id) {
+      timerState.subjectId = id;
+      render();
+    }
+
+    function setTimerMode(mode) {
+      if (timerState.running) pauseTimer();
+      timerState.mode = mode;
+      timerState.elapsedSeconds = 0;
+      render();
+    }
+
+    function setPomodoroMin(min) {
+      timerState.targetSeconds = min * 60;
+      timerState.elapsedSeconds = 0;
+      render();
+    }
+
+    function customPomodoroMin() {
+      const m = Number(prompt('Nhập số phút muốn tập trung:', '40'));
+      if (m > 0 && m <= 240) setPomodoroMin(m);
+    }
+
+    function startTimer() {
+      if (timerState.running) return;
+      timerState.running = true;
+      timerState.intervalId = setInterval(() => {
+        timerState.elapsedSeconds += 1;
+        const disp = document.getElementById('timerDisplay');
+        if (timerState.mode === 'pomodoro') {
+          const left = timerState.targetSeconds - timerState.elapsedSeconds;
+          if (disp) disp.textContent = formatClock(left);
+          if (left <= 0) {
+            pauseTimer();
+            playChime();
+            finishAndSaveSession(true);
+          }
+        } else {
+          if (disp) disp.textContent = formatClock(timerState.elapsedSeconds);
+        }
+      }, 1000);
+      render();
+    }
+
+    function pauseTimer() {
+      timerState.running = false;
+      if (timerState.intervalId) {
+        clearInterval(timerState.intervalId);
+        timerState.intervalId = null;
+      }
+      if (currentTab === 'study') render();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerState.elapsedSeconds = 0;
+      render();
+    }
+
+    function finishAndSaveSession(autoCompleted = false) {
+      pauseTimer();
+      const mins = Math.max(1, Math.round(timerState.elapsedSeconds / 60));
+      if (!autoCompleted && timerState.elapsedSeconds < 30) {
+        alert('Bạn mới bấm giờ dưới 30 giây, hãy học thêm một chút rồi lưu nhé!');
+        return;
+      }
+      const note = prompt(
+        `${autoCompleted ? '🎉 Hết giờ tập trung! ' : ''}Bạn đã học được ${mins} phút. Ghi chú nhanh nội dung vừa học:`,
+        'Hoàn thành phiên học tập trung'
+      );
+      if (note === null && !autoCompleted) return;
+      const earnedStars = Math.max(5, Math.round(mins * 0.6));
+      appData.studyLogs.unshift({
+        id: 'l' + Date.now(),
+        subjectId: timerState.subjectId,
+        minutes: mins,
+        date: TODAY,
+        note: note || 'Tự học tập trung'
+      });
+      appData.stars = (appData.stars || 0) + earnedStars;
+      timerState.elapsedSeconds = 0;
+      saveData();
+      render();
+      alert(`🍊 Tuyệt vời! Đã lưu ${mins} phút học và thưởng +${earnedStars}⭐`);
+    }
+
+    function openAddSubjectModal() {
+      openModal(`
+        <h3 style="margin-bottom:12px;">📚 Thêm môn học mới</h3>
+        <input id="sbName" placeholder="Tên môn (VD: Toán, Văn, IELTS...)" class="mt-8" />
+        <input id="sbTarget" type="number" value="4" placeholder="Mục tiêu giờ học / tuần" class="mt-8" />
+        <select id="sbColor" class="mt-8">
+          <option value="#0EA5E9">🔵 Xanh nước biển</option>
+          <option value="#F59E0B">🟡 Vàng nắng</option>
+          <option value="#10B981">🟢 Xanh lá dịu</option>
+          <option value="#8B5CF6">🟣 Tím pastel</option>
+          <option value="#EC4899">🩷 Hồng pastel</option>
+        </select>
+        <button class="btn btn-primary mt-12" style="width:100%;" onclick="saveNewSubject()">Thêm môn học</button>
+      `);
+    }
+
+    function saveNewSubject() {
+      const name = document.getElementById('sbName').value.trim();
+      if (!name) return;
+      const hours = Number(document.getElementById('sbTarget').value) || 3;
+      const newSub = { id: 'sub' + Date.now(), name, color: document.getElementById('sbColor').value, weeklyTargetMin: Math.round(hours * 60) };
+      appData.subjects.push(newSub);
+      timerState.subjectId = newSub.id;
+      saveData(); closeModal(); render();
+    }
+
+    function openManualLogModal() {
+      openModal(`
+        <h3 style="margin-bottom:12px;">📝 Ghi tay buổi học</h3>
+        <select id="mlSub" class="mt-8">${appData.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select>
+        <input id="mlMin" type="number" value="45" placeholder="Số phút đã học" class="mt-8" />
+        <input id="mlNote" placeholder="Ghi chú nội dung đã học..." class="mt-8" />
+        <button class="btn btn-primary mt-12" style="width:100%;" onclick="saveManualLog()">Lưu nhật ký</button>
+      `);
+    }
+
+    function saveManualLog() {
+      const mins = Number(document.getElementById('mlMin').value);
+      if (!mins || mins <= 0) return;
+      appData.studyLogs.unshift({
+        id: 'l' + Date.now(),
+        subjectId: document.getElementById('mlSub').value,
+        minutes: mins,
+        date: TODAY,
+        note: document.getElementById('mlNote').value.trim() || 'Tự học'
+      });
+      appData.stars = (appData.stars || 0) + Math.max(5, Math.round(mins * 0.5));
+      saveData(); closeModal(); render();
+    }
+
+    function deleteStudyLog(id) {
+      appData.studyLogs = appData.studyLogs.filter(l => l.id !== id);
+      saveData(); render();
+    }
+
+    /* ==================== GOALS ACTIONS ==================== */
+    function openAddGoalModal() {
+      openModal(`
+        <h3 style="margin-bottom:12px;">🎯 Tạo mục tiêu lớn mới</h3>
+        <input id="glTitle" placeholder="Tên mục tiêu (VD: Đạt IELTS 7.0+)" class="mt-8" />
+        <input id="glTag" placeholder="Nhóm (VD: Ngoại ngữ, Học tập, Cá nhân)" value="Mục tiêu lớn" class="mt-8" />
+        <input id="glDate" type="date" value="2027-06-01" class="mt-8" />
+        <input id="glFirst" placeholder="Chặng nhỏ đầu tiên cần làm..." class="mt-8" />
+        <button class="btn btn-primary mt-12" style="width:100%;" onclick="saveNewGoal()">Tạo mục tiêu</button>
+      `);
+    }
+
+    function saveNewGoal() {
+      const title = document.getElementById('glTitle').value.trim();
+      if (!title) return;
+      const first = document.getElementById('glFirst').value.trim();
+      appData.goals.unshift({
+        id: 'g' + Date.now(),
+        title,
+        tag: document.getElementById('glTag').value.trim() || 'Mục tiêu',
+        deadline: document.getElementById('glDate').value || '2027-06-01',
+        milestones: first ? [{ id: 'm' + Date.now(), text: first, done: false }] : []
+      });
+      saveData(); closeModal(); render();
+    }
+
+    function toggleMilestone(goalId, msId) {
+      const g = appData.goals.find(x => x.id === goalId);
+      const m = g && g.milestones.find(x => x.id === msId);
+      if (!m) return;
+      m.done = !m.done;
+      appData.stars = Math.max(0, (appData.stars || 0) + (m.done ? 30 : -30));
+      saveData(); render();
+    }
+
+    function addMilestonePrompt(goalId) {
+      const text = prompt('Nhập chặng nhỏ cho mục tiêu này:');
+      if (!text) return;
+      const g = appData.goals.find(x => x.id === goalId);
+      if (g) g.milestones.push({ id: 'm' + Date.now(), text, done: false });
+      saveData(); render();
+    }
+
+    function deleteGoal(id) {
+      if (!confirm('Xóa mục tiêu này?')) return;
+      appData.goals = appData.goals.filter(g => g.id !== id);
+      saveData(); render();
+    }
+
+    /* ==================== HABITS & REWARDS ==================== */
+    function toggleHabit(id) {
+      const h = appData.habits.find(x => x.id === id);
+      if (!h) return;
+      if (!h.history) h.history = [];
+      const idx = h.history.indexOf(TODAY);
+      if (idx === -1) {
+        h.history.push(TODAY);
+        appData.stars = (appData.stars || 0) + 5;
+      } else {
+        h.history.splice(idx, 1);
+        appData.stars = Math.max(0, (appData.stars || 0) - 5);
+      }
+      saveData(); render();
+    }
+
+    function addHabitPrompt() {
+      const name = prompt('Tên thói quen mới:');
+      if (!name) return;
+      const emoji = prompt('Icon (emoji):', '✨') || '✨';
+      appData.habits.push({ id: 'h' + Date.now(), name, emoji, history: [] });
+      saveData(); render();
+    }
+
+    function deleteHabit(id) {
+      appData.habits = appData.habits.filter(h => h.id !== id);
+      saveData(); render();
+    }
+
+    function addRewardPrompt() {
+      const title = prompt('Phần thưởng tự tặng bản thân:');
+      if (!title) return;
+      const cost = Number(prompt('Số sao cần để đổi:', '80')) || 80;
+      const emoji = prompt('Icon (emoji):', '🎁') || '🎁';
+      appData.rewards.unshift({ id: 'r' + Date.now(), title, cost, emoji });
+      saveData(); render();
+    }
+
+    function redeemReward(id) {
+      const r = appData.rewards.find(x => x.id === id);
+      if (!r) return;
+      if ((appData.stars || 0) < r.cost) {
+        alert(`Bạn cần thêm ${r.cost - (appData.stars || 0)}⭐ nữa để đổi phần thưởng này nhé!`);
+        return;
+      }
+      if (!confirm(`Đổi "${r.title}" với giá ${r.cost}⭐?`)) return;
+      appData.stars -= r.cost;
+      appData.redeemHistory.unshift({ title: r.title, cost: r.cost, emoji: r.emoji, date: TODAY });
+      saveData(); render();
+      alert(`🎉 Đổi quà thành công! Bạn xứng đáng tận hưởng "${r.title}" nha!`);
+    }
+
+    function deleteReward(id) {
+      appData.rewards = appData.rewards.filter(r => r.id !== id);
+      saveData(); render();
+    }
+
+    /* ==================== SETTINGS & BACKUP ==================== */
+    function openSettingsModal() {
+      openModal(`
+        <h3 style="margin-bottom:10px;">⚙️ Cài đặt & Sao lưu CapyPlan</h3>
+        <p class="text-muted">Dữ liệu lưu trực tiếp trên máy để dùng offline mượt mà. Nhớ sao lưu JSON định kỳ nhé!</p>
+        <button class="btn btn-soft mt-8" style="width:100%;" onclick="exportJSON()">⬇️ Xuất file sao lưu (JSON)</button>
+        <label class="btn btn-yellow mt-8" style="width:100%; cursor:pointer;">
+          ⬆️ Nhập dữ liệu từ file JSON
+          <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
+        </label>
+        <button class="btn btn-danger mt-12" style="width:100%;" onclick="if(confirm('Khôi phục toàn bộ về dữ liệu mẫu?')){localStorage.removeItem('${STORAGE_KEY}');location.reload();}">🔄 Khôi phục mặc định</button>
+      `);
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'capyplan-backup.json';
+      a.click();
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          appData = JSON.parse(r.result);
+          saveData(); closeModal(); render();
+          alert('Nhập dữ liệu thành công!');
+        } catch (err) { alert('File JSON không hợp lệ.'); }
+      };
+      r.readAsText(file);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function openModal(html) {
+      document.getElementById('modalSheet').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    render();
+  </script>
+</body>
+</html>
